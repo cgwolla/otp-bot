@@ -3,7 +3,10 @@ const twilio = require('twilio');
 const express = require('express');
 
 const MY_NUMBER = '+18882694120';
-const bot = new TelegramBot('9001842380:AAFyDRGCHQoWYKLXP0qKr8ff9mTfTNFue7c', { polling: true });
+const bot = new TelegramBot('9001842380:AAFyDRGCHQoWYKLXP0qKr8ff9mTfTNFue7c', {
+  polling: true,
+  request: { agentOptions: { family: 4 } }
+});
 const client = twilio('AC4026bcb64713e8b0ce82e0f1ed799ebe', '11b7e074fb9ea1a556cda82a783c496e');
 const app = express();
 app.use(express.urlencoded({ extended: false }));
