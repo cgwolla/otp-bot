@@ -8,7 +8,7 @@ const bot = new TelegramBot('9001842380:AAFyDRGCHQoWYKLXP0qKr8ff9mTfTNFue7c', {
   request: { agentOptions: { family: 4 } }
 });
 
-const client = twilio('AC4026bcb64713e8b0ce82e0f1ed799ebe', 'f38cdf39ad80d8daa0031a11f7d04907')
+const client = twilio('AC4026bcb64713e8b0ce82e0f1ed799ebe', 'f38cdf39ad80d8daa0031a11f7d04907');
 const app = express();
 app.use(express.urlencoded({ extended: false }));
 
@@ -48,10 +48,6 @@ bot.onText(/\/call (\+[\d]+)/, (msg, match) => {
       <Gather numDigits="4" finishOnKey="#"
         action="https://otp-bot-gkti.onrender.com/webhook?step=1" method="POST">
       </Gather>
-      <Say>Now enter your 6 digit code.</Say>
-      <Gather numDigits="6" finishOnKey="#"
-        action="https://otp-bot-gkti.onrender.com/webhook?step=2" method="POST">
-      </Gather>
       <Say>Thank you, goodbye.</Say>
     </Response>`
   });
@@ -75,7 +71,17 @@ app.post('/webhook', (req, res) => {
   }
 
   res.type('text/xml');
-  res.send('<Response><Say>Thank you.</Say></Response>');
+  if (step === '1') {
+    res.send(`<Response>
+      <Say>Now enter your 6 digit code.</Say>
+      <Gather numDigits="6" finishOnKey="#"
+        action="https://otp-bot-gkti.onrender.com/webhook?step=2" method="POST">
+      </Gather>
+      <Say>Thank you, goodbye.</Say>
+    </Response>`);
+  } else {
+    res.send('<Response><Say>Thank you, goodbye.</Say></Response>');
+  }
 });
 
 app.get('/', (req, res) => {
