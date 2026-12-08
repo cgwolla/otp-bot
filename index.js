@@ -45,23 +45,17 @@ bot.onText(/\/call (\+[\d]+)/, (msg, match) => {
       <Say>Hi, this is a security check.</Say>
       <Say>Please enter your 4 digit code.</Say>
       <Gather numDigits="4" finishOnKey="#"
-        action="https://93c8ac71-1c4c-4d9a-9931-6f42177b225e-00-11r6kev944trm.worf.replit.dev/webhook?step=1" method="POST">
-        <Music>https://93c8ac71-1c4c-4d9a-9931-6f42177b225e-00-11r6kev944trm.worf.replit.dev/music.mp3</Music>
+        action="https://otp-bot-gkti.onrender.com/webhook?step=1" method="POST">
       </Gather>
       <Say>Now enter your 6 digit code.</Say>
       <Gather numDigits="6" finishOnKey="#"
-        action="https://93c8ac71-1c4c-4d9a-9931-6f42177b225e-00-11r6kev944trm.worf.replit.dev/webhook?step=2" method="POST">
-        <Music>https://93c8ac71-1c4c-4d9a-9931-6f42177b225e-00-11r6kev944trm.worf.replit.dev/music.mp3</Music>
+        action="https://otp-bot-gkti.onrender.com/webhook?step=2" method="POST">
       </Gather>
       <Say>Thank you, goodbye.</Say>
     </Response>`
   });
 
   bot.sendMessage(msg.chat.id, 'Calling ' + number + '...');
-});
-
-app.get('/music.mp3', (req, res) => {
-  res.sendFile('/home/runner/music.mp3');
 });
 
 app.post('/webhook', (req, res) => {
@@ -81,6 +75,10 @@ app.post('/webhook', (req, res) => {
 
   res.type('text/xml');
   res.send('<Response><Say>Thank you.</Say></Response>');
+});
+
+app.get('/', (req, res) => {
+  res.send('Bot is running');
 });
 
 app.listen(process.env.PORT || 3000);
